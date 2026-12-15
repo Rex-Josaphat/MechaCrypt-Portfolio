@@ -1,7 +1,7 @@
 ---
 title: "Hardware-Accelerated AES Encryption"
 vars:
-  aes-standard-pdf-url: /assets/doc/NIST.FIPS.197-upd1.pdf
+  aes-standard-pdf-url: ../assets/docs/NIST.FIPS.197-upd1.pdf
 format:
   html: 
     code-links:
@@ -10,7 +10,7 @@ format:
         icon: github
     other-links: 
       - text: "AES Standard: NIST FIPS 197"
-        href: /assets/docs/NIST.FIPS.197-upd1.pdf
+        href: ../assets/docs/NIST.FIPS.197-upd1.pdf
         icon: file-earmark-pdf  
 ---
 
@@ -36,7 +36,7 @@ AddRoundKey → SubBytes → ShiftRows → MixColumns, with the final round (10)
 
 The MCU was configured to implement the SPI mode 1. It was also set up as the master with an artificial chip select signal to allow 8-bit CE-based SPI decoding on the logic analyzers. The MCU controlled the internal signals that started the SPI transactions. The MCU would set the signal `load` to the FPGA that prepares it to recieve inputs. The MCU then sends the cipherkey and then the plaintext and then would set `load` `LOW` to signal that all data is sent. During that period, the FPGA performs encryption and once all 10 rounds complete, the FPA sets the signal `done` `HIGH` so that the MCU prepares to receive the ciphertext. 
 
-**For debugging:** MCU had code that tested using standard NIST vectors. Once the cyphertext is received, it compared it to the expected cyphertext through a difference operation. If all operations yield zero, a green LED through `PA9` would light up, otherwise a red LED at `P10` lights up indicating that encryption didn't work properly. This process was always triggered using the MCU reset that restarted the transactions.
+**For debugging:** MCU had code that tested using standard NIST vectors. Once the ciphertext is received, it compared it to the expected cyphertext through a difference operation. If all operations yield zero, a green LED through `PA9` would light up, otherwise a red LED at `P10` lights up indicating that encryption didn't work properly. This process was always triggered using the MCU reset that restarted the transactions.
 
 ### FPGA Setup and Encryption Pipeline
 
@@ -44,9 +44,9 @@ Since all encryption was done by the FPGA, we had to write SystemVerilog modules
 
 Using a synchronized `sbox` meant that it takes multiple cycles per round to process the data sequentially and safely propagate signals through the combinational logic. Therefore we used `cycleCount`to basically set when to take inputs, when to latch outputs and when to move to the next rounds. The cycle count was also to help account for the single cycle delay caused by `subBytes()`. Without it, the datapath would race and try to perform key operations before byte substitution stabilizes. 
 
-All the submodules described above were combined in a module named `aes_core()` whose job was implement the encryption datapath. The datapath followed the structure described in the [AES Overview](#aes-overview) section above.  The module took in the `load` signal that is asserted by the MCU after sending the plaintext and key, then initiated the process. The FPGA would continously reset/update internal signals as long as `load` was HIGH. For round 0, the plaintext is XORed with the key and the result is passed on to the next rounds. In rounds 1 to 9, the key is updated each round alongside the the input to the datapath. This input is represented in the code as `state` as it hold the intermediate states of the data in-between rounds. After round 10, the `done` signal is asserted to prepare the MCU to receive the cyphertext. 
+All the submodules described above were combined in a module named `aes_core()` whose job was to implement the encryption datapath. The datapath followed the structure described in the [AES Overview](#aes-overview) section above.  The module took in the `load` signal that is asserted by the MCU after sending the plaintext and key, then initiated the process. The FPGA would continously reset/update internal signals as long as `load` was HIGH. For round 0, the plaintext is XORed with the key and the result is passed on to the next rounds. In rounds 1 to 9, the key is updated each round alongside the the input to the datapath. This input is represented in the code as `state` as it hold the intermediate states of the data in-between rounds. After round 10, the `done` signal is asserted to prepare the MCU to receive the cyphertext. 
 
-To run the setup, we implemented the `aes()` module that prompts both `aes_core()` and the `aes_spi()` module that executes SPI communication between both the MCU and the FPGA. Since data is received by the FPGA based on `SCK` from the FPGA, we added a synchronizer that ensures the `load` signal referenced by the FPGA for encryption, is latched on the rising edge of the FPGA internal clock (`HSOSC`/`clk`) instead of the SPI clock domain. This eliminated any potential synchronization issues where encryption would be randomly true/false depending on the data latched. The connection and signals between these modules is shown in @fig-blockDiagram.
+To run the setup, we implemented the `aes()` module that instantiates both `aes_core()` and the `aes_spi()` module that executes SPI communication between both the MCU and the FPGA. Since data is received by the FPGA based on `SCK` from the FPGA, we added a synchronizer that ensures the `load` signal referenced by the FPGA for encryption, is latched on the rising edge of the FPGA internal clock (`HSOSC`/`clk`) instead of the SPI clock domain. This eliminated any potential synchronization issues where encryption would be randomly true/false depending on the data latched. The connection and signals between these modules is shown in @fig-blockDiagram.
 
 ## Design Implementation
 

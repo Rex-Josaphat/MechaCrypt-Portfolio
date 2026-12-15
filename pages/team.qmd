@@ -6,9 +6,6 @@ lang: en
 date-format: long
 document-css: false
 link-citations: true
-format:
-  html:
-    css: styles.css
 ---
 
 ### Josaphat Ngoga

@@ -12,13 +12,13 @@ format:
 
 Ever wondered how data actually moves across bus lines and tiny copper traces inside our electronics? **MechaCrypt** was built to make that invisible process physical. It demonstrates how the messages we send through apps are interpreted by a machine, processed, secured, and finally delivered to someone on the other side. Instead of using traditional electrical signaling through wire buses, MechaCrypt transmits information through a **serial mechanical-actuation system**, letting you see the data transfer process as it happens.
 
-The system accepts a user message on the Sender side, encrypts it, and mechanically transmits the resulting ciphertext to the Receiver side, where it is decrypted only after arrival, mimicing the guarantees of end-to-end encryption. To enhance data security, MechaCrypt uses the MCU’s **True Random Number Generator** (TRNG) to generate a fresh cipher key for every block of data, mirroring real-world secure messaging protocols. All encryption and decryption operations are implemented directly on the FPGAs to ensure fast, hardware-accelerated processing.
+The system accepts a user message on the Sender side, encrypts it, and mechanically transmits the resulting ciphertext to the Receiver side, where it is decrypted only after arrival, mimicking the guarantees of end-to-end encryption. To enhance data security, MechaCrypt uses the MCU’s **True Random Number Generator** (TRNG) to generate a fresh cipher key for every block of data, mirroring real-world secure messaging protocols. All encryption and decryption operations are implemented directly on the FPGAs to ensure fast, hardware-accelerated processing.
 
 Both MCUs parse and interpret the message using **ASCII**, the fundamental character-encoding standard in computing. The entire user experience is wrapped in custom web applications that allow two users to interact with the Sender and Receiver. Due to hardware constraints, MechaCrypt currently operates in simplex mode (one-way communication), but it fully showcases the flow of secure data transmission. An onboard LCD screen provides real-time feedback, showing the progress of each message as it moves through the system.
 
 ## New Hardware
 
-The new hardware that we will be implementing onto this project is the use of an LCD display. A traditional LED display requires 8 GPIO pins, which would use up a lot of the pins on our MCU, so we are using an I2C adapter for our 8 GPIO pins. In order to power our display, we will need to learn how to use and implement I2C on our STM32 Microcontroller to be able to display an text that we want onto the display.
+The new hardware that we will be implementing onto this project is the use of an LCD display. A traditional LCD display requires 8 GPIO pins, which would use up a lot of the pins on our MCU, so we are using an I2C adapter for our 8 GPIO pins. In order to power our display, we will need to learn how to use and implement I2C on our STM32 Microcontroller to be able to display any text we want.
 
 ![20x04 LCD Display with I2C Adapter](/assets/images/index/lcd.png){#fig-lcdDiagram width="50%" .lightbox}
 
@@ -36,7 +36,7 @@ Below is also a flowchart of how messages go from the user to receiver through o
 
 ## Table of Contents
 
-For more information about the setup an implementation, check out the other resources and pages below:
+For more information about the setup and implementation, check out the other resources and pages below:
 
 - **AES Overview:** Provides insight into AES as well as information on how to setup hardware-accelerated encryption and decryption on the UPduino 3.1 FPGA
     - [AES Encryption:](https://rex-josaphat.github.io/MechaCrypt-Portfolio/pages/aesEncryption.html){target="_self"} Procedural demonstration on how to setup and configure, setup, and validate the AES-128 bit encryption pipeline. 
