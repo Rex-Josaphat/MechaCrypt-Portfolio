@@ -47,8 +47,8 @@ On the rising edge of `tx_clk`, the module waits a short time and then samples t
 
 ### Decryption Module
 
-This module receives the key and cyphertext from the byte receiving module, executes decryption, and sends the results to the MCU via a custom SPI interface. Information about decryption and this module implementation can be found in [AES Decryption Overview](https://rex-josaphat.github.io/MechaCrypt-Portfolio/pages/aesDecryption.html){target="_self"} webpage.
+This module receives the key and ciphertext from the byte receiving module, executes decryption, and sends the results to the MCU via a custom SPI interface. Information about decryption and this module implementation can be found in [AES Decryption Overview](https://rex-josaphat.github.io/MechaCrypt-Portfolio/pages/aesDecryption.html){target="_self"} webpage.
 
-### Reciever Module
+### Receiver Module
 
 This module combines all the modules above to ensure they are connected and communicate properly. It instantiates the FPGA main clock and is able to connect and communicate to everything effectively.

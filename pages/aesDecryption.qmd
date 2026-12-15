@@ -1,7 +1,7 @@
 ---
 title: "Hardware-Accelerated AES Decryption"
 vars:
-  aes-standard-pdf-url: /assets/doc/NIST.FIPS.197-upd1.pdf
+  aes-standard-pdf-url: ../assets/docs/NIST.FIPS.197-upd1.pdf
 format:
   html: 
     code-links:
@@ -10,7 +10,7 @@ format:
         icon: github
     other-links:
       - text: "AES Standard: NIST FIPS 197"
-        href: /assets/docs/NIST.FIPS.197-upd1.pdf?inline=true
+        href: ../assets/docs/NIST.FIPS.197-upd1.pdf?inline=true
         icon: file-earmark-pdf
 ---
 
@@ -36,7 +36,7 @@ When the `load` is asserted by the MCU, the system loads the 128-bit input key i
 
 The final round (round 0) omits the inverse MixColumns step. Instead, the raw key for round 0 is loaded into `word`, and after inverse SubBytes and inverse ShiftRows, the output of afterShift is XORed directly with round 0 key to produce the final `plaintext`. When this result is written to the plaintext register, the module asserts `done_decrypt`, signaling completion to the MCU.
 
-Similar to encrtyption, the pipeline above is wrapped under `aes_core()` which is called by the `aes()` top module that also calls `aes_spi()` meant to execute SPI communication between both the MCU and the FPGA. `load` is also synchronized to the FPGA clock to eliminate any potential synchronization issues. The connection and signals between these modules is shown in @fig-blockDiagram.
+Similar to encryption, the pipeline above is wrapped under `aes_core()` which is called by the `aes()` top module that also calls `aes_spi()` meant to execute SPI communication between both the MCU and the FPGA. `load` is also synchronized to the FPGA clock to eliminate any potential synchronization issues. The connection and signals between these modules is shown in @fig-blockDiagram.
 
 ## Design Implementation
 
