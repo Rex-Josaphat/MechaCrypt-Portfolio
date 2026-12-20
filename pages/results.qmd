@@ -14,11 +14,11 @@ The goal of this project was to allow the user to send any message, have it encr
 
 ## Software Results
 
-Our project sender side executes properly as desired. We are able to trigger all operations and send over the cyphertext and the key through the mechanical module properly. The receiver side was a shortcoming because we couldn't properly sample the inputs from the receiver side that matches what was sent through by the sender side. However, we are confident that our modules perform the desired operations properly as shown in the testebench demonstrations below. We configured the testbench to have a lot of monitor signal so we can track bit by bit everything that is sent.
+Our project sender side executes properly as desired. We are able to trigger all operations and send over the ciphertext and the key through the mechanical module properly. The receiver side was a shortcoming because we couldn't properly sample the inputs from the receiver side that matches what was sent through by the sender side. However, we are confident that our modules perform the desired operations properly as shown in the testbench demonstrations below. We configured the testbench to have a lot of monitor signal so we can track bit by bit everything that is sent.
 
 ![Message Byte Receiver Module Testbench](/assets/images/results/msgReceive.png){#fig-byteR width="60%" .lightbox}
 
-Fromt the resuslts and the monitor signals above, we can see that the expected bytes are received and reconstructed at the end which is what we expect to happen.
+From the results and the monitor signals above, we can see that the expected bytes are received and reconstructed at the end which is what we expect to happen.
 
 ![Debugging SPI](/assets/images/results/DebuggingSPI.png){#fig-debugSPI width="60%" .lightbox}
 

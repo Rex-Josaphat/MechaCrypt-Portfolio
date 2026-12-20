@@ -6,9 +6,9 @@ title: "Documentation"
  
  Below are pictures of the electrical schematics for our mechanical actuation system
 
-![Schemactic of the Sender Actuation Side](/assets/images/documentation/actuationSender.png){#fig-actSender .lightbox}
+![Schematic of the Sender Actuation Side](/assets/images/documentation/actuationSender.png){#fig-actSender .lightbox}
 
-![Schemactic of the Receiver Actuation Side](/assets/images/documentation/actuationReceiver.png){#fig-actReceiver .lightbox}
+![Schematic of the Receiver Actuation Side](/assets/images/documentation/actuationReceiver.png){#fig-actReceiver .lightbox}
 
 The assembly of the LCD required a level shifter to boost voltages into the required range as shown below:
 
